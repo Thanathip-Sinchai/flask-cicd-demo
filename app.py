@@ -1,50 +1,110 @@
 
-from flask import Flask, jsonify  # นำเข้า Flask สำหรับสร้างเว็บไซต์ และ jsonify สำหรับส่งข้อมูล JSON
+# นำเข้า Flask สำหรับสร้างเว็บไซต์ และ jsonify สำหรับส่งข้อมูลในรูปแบบ JSON
+from flask import Flask, jsonify
 
-app = Flask(__name__)  # สร้างแอปพลิเคชัน Flask โดยใช้ไฟล์นี้เป็นจุดเริ่มต้น
+# สร้างแอปพลิเคชัน Flask โดยใช้ไฟล์นี้เป็นจุดเริ่มต้น
+app = Flask(__name__)
 
-@app.route("/")  # กำหนด URL หน้าแรกของเว็บไซต์
-def home():  # สร้างฟังก์ชันสำหรับแสดงหน้าแรก
+
+# กำหนด URL หน้าแรกของเว็บไซต์ เมื่อผู้ใช้เข้ามาที่ /
+@app.route("/")
+def home():
+
+    # ส่ง HTML กลับไปแสดงผลบนหน้าเว็บไซต์
     return """
-    <!DOCTYPE html> <!-- ประกาศว่าเอกสารนี้ใช้ HTML5 -->
+    <!DOCTYPE html>
     <html>
     <head>
-        <title>Flask CI/CD Demo</title> <!-- ชื่อเว็บไซต์ที่แสดงบนแท็บเบราว์เซอร์ -->
+        <!-- กำหนดชื่อเว็บไซต์ที่แสดงบนแท็บ Browser -->
+        <title>Flask CI/CD Demo</title>
+
+        <!-- กำหนดรูปแบบการตกแต่งเว็บไซต์ด้วย CSS -->
         <style>
+
+            /* กำหนดรูปแบบพื้นฐานของหน้าเว็บไซต์ */
             body {
                 font-family: Arial, sans-serif; /* กำหนดรูปแบบตัวอักษร */
                 text-align: center; /* จัดข้อความให้อยู่ตรงกลาง */
                 margin-top: 100px; /* เพิ่มระยะห่างจากด้านบน */
                 background: #f0f4f8; /* กำหนดสีพื้นหลัง */
             }
+
+            /* กำหนดรูปแบบกล่องแสดงข้อมูล */
             .card {
-                background: white; /* กำหนดสีพื้นหลังของกล่อง */
+                background: white; /* กำหนดพื้นหลังกล่องเป็นสีขาว */
                 padding: 40px; /* เพิ่มพื้นที่ว่างภายในกล่อง */
                 margin: auto; /* จัดกล่องให้อยู่ตรงกลาง */
                 width: 350px; /* กำหนดความกว้างของกล่อง */
                 border-radius: 15px; /* ทำให้มุมกล่องโค้งมน */
                 box-shadow: 0 4px 12px #0002; /* เพิ่มเงาให้กล่อง */
             }
-            h1 { color: #2563eb; } /* กำหนดสีหัวข้อ */
-            p { color: #475569; } /* กำหนดสีข้อความทั่วไป */
+
+            /* กำหนดสีข้อความหัวข้อหลัก */
+            h1 {
+                color: #2563eb;
+            }
+
+            /* กำหนดสีข้อความทั่วไป */
+            p {
+                color: #475569;
+            }
+
+            /* กำหนดรูปแบบข้อความแสดงเวอร์ชัน */
+            .version {
+                color: #16a34a; /* กำหนดสีเขียว */
+                font-weight: bold; /* ทำให้ข้อความเป็นตัวหนา */
+            }
+
         </style>
     </head>
+
     <body>
-        <div class="card"> <!-- สร้างกล่องสำหรับแสดงเนื้อหา -->
-            <h1>Hello DevOps!</h1> <!-- แสดงหัวข้อหลัก -->
-            <p>My First Flask CI/CD Project</p> <!-- แสดงรายละเอียดโปรเจกต์ -->
-            <p>Status: Running Successfully</p> <!-- แสดงสถานะเว็บไซต์ -->
+
+        <!-- สร้างกล่องสำหรับแสดงข้อมูลของโปรเจกต์ -->
+        <div class="card">
+
+            <!-- แสดงหัวข้อหลักของเว็บไซต์ -->
+            <h1>Hello DevOps!</h1>
+
+            <!-- แสดงรายละเอียดโปรเจกต์ -->
+            <p>My First Flask CI/CD Project</p>
+
+            <!-- แสดงสถานะการทำงานของเว็บไซต์ -->
+            <p>Status: Running Successfully</p>
+
+            <!-- แสดงเวอร์ชันใหม่ เพื่อใช้ตรวจสอบการอัปเดต CI/CD -->
+            <p class="version">Version 2.0 - CI/CD Updated!</p>
+
         </div>
+
     </body>
     </html>
-    """  # ส่ง HTML กลับไปแสดงบนหน้าเว็บไซต์
+    """
 
-@app.route("/health")  # กำหนด URL สำหรับตรวจสอบสถานะเว็บไซต์
-def health():  # สร้างฟังก์ชันตรวจสอบสถานะ
-    return jsonify({  # แปลงข้อมูล Python Dictionary ให้เป็น JSON
-        "status": "healthy",  # แสดงว่าเว็บไซต์ทำงานปกติ
-        "application": "flask-cicd-demo"  # ระบุชื่อแอปพลิเคชัน
+
+# กำหนด URL /health สำหรับตรวจสอบสถานะการทำงานของแอปพลิเคชัน
+@app.route("/health")
+def health():
+
+    # ใช้ jsonify แปลงข้อมูล Python Dictionary ให้เป็น JSON
+    return jsonify({
+
+        # ระบุสถานะของแอปพลิเคชันว่าทำงานปกติ
+        "status": "healthy",
+
+        # ระบุชื่อแอปพลิเคชัน
+        "application": "flask-cicd-demo",
+
+        # ระบุเวอร์ชันปัจจุบันของแอปพลิเคชัน
+        "version": "2.0"
+
     })
 
-if __name__ == "__main__":  # ตรวจสอบว่าไฟล์นี้ถูกรันโดยตรงหรือไม่
-    app.run(host="0.0.0.0", port=5000)  # เปิดเว็บไซต์ให้รับการเชื่อมต่อทุก Network Interface ผ่าน Port 5000
+
+# ตรวจสอบว่าไฟล์นี้ถูกรันโดยตรงหรือไม่
+if __name__ == "__main__":
+
+    # เปิด Flask Web Server
+    # host="0.0.0.0" อนุญาตให้รับการเชื่อมต่อจากทุก Network Interface
+    # port=5000 กำหนดให้เว็บไซต์ทำงานผ่าน Port 5000
+    app.run(host="0.0.0.0", port=5000)
