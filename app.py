@@ -73,7 +73,7 @@ def home():
             <p>Status: Running Successfully</p>
 
             <!-- แสดงเวอร์ชันใหม่ เพื่อใช้ตรวจสอบการอัปเดต CI/CD -->
-            <p class="version">Version 2.0 - CI/CD Updated!</p>
+            <p class="version">Version 2.1 - CI/CD Updated!</p>
 
         </div>
 
@@ -96,7 +96,7 @@ def health():
         "application": "flask-cicd-demo",
 
         # ระบุเวอร์ชันปัจจุบันของแอปพลิเคชัน
-        "version": "2.0"
+        "version": "2.1"
 
     })
 
