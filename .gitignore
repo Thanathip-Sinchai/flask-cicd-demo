@@ -1,0 +1,16 @@
+
+# ไม่ส่ง Python Virtual Environment ขึ้น GitHub
+.venv/
+
+# ไม่ส่ง Python Cache
+__pycache__/
+*.pyc
+
+# ไม่ส่งไฟล์ Environment ที่อาจมีรหัสผ่าน
+.env
+
+# ไม่ส่งการตั้งค่าเฉพาะเครื่องของ VS Code
+.vscode/
+
+# ไม่ส่งไฟล์ระบบ
+.DS_Store

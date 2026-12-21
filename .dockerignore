@@ -1,0 +1,17 @@
+
+# ไม่ส่ง Python Virtual Environment เข้า Docker
+.venv/
+
+# ไม่ส่งไฟล์ Cache ของ Python
+__pycache__/
+*.pyc
+
+# ไม่ส่ง Git Repository
+.git/
+
+# ไม่ส่งการตั้งค่าของ VS Code
+.vscode/
+
+# ไม่ส่งไฟล์ Docker ที่ไม่จำเป็นเข้า Build Context
+Dockerfile
+.dockerignore
