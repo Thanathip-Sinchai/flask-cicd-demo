@@ -47,19 +47,30 @@ jobs:
         run: |
           python -c "from app import app; print('Flask application imported successfully')"
 
-  # Job ที่ 2: สร้าง Docker Image
+  # Job ที่ 2: สร้างและส่ง Docker Image
   build:
-    name: Build Docker Image
+    name: Build and Push Docker Image
     runs-on: ubuntu-latest
     needs: test
 
     steps:
 
-      # ดาวน์โหลด Source Code
+      # ขั้นตอนที่ 1: ดาวน์โหลด Source Code
       - name: Checkout source code
         uses: actions/checkout@v4
 
-      # สร้าง Docker Image
-      - name: Build Docker Image
-        run: |
-          docker build -t flask-cicd-demo:latest .
+      # ขั้นตอนที่ 2: Login เข้า Docker Hub
+      - name: Login to Docker Hub
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # ขั้นตอนที่ 3: สร้างและ Push Docker Image
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' }}
+          tags: gus759/flask-cicd-demo:latest
