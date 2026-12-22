@@ -25,7 +25,7 @@ class FlaskAppTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
 
         # ตรวจสอบว่ามีข้อความ Hello DevOps!
-        self.assertIn(b"Hello DevOps!", response.data)
+        self.assertIn(b"Hello CI/CD Deployment!", response.data)
 
     # ทดสอบข้อความแสดงเวอร์ชันบนเว็บไซต์
     def test_home_version(self):
