@@ -64,7 +64,7 @@ def home():
         <div class="card">
 
             <!-- แสดงหัวข้อหลักของเว็บไซต์ -->
-            <h1>Hello CI/CD Deployment!</h1>
+            <h1>Hello Gus CI/CD Deployment!</h1>
 
             <!-- แสดงรายละเอียดโปรเจกต์ -->
             <p>My First Flask CI/CD Project</p>
